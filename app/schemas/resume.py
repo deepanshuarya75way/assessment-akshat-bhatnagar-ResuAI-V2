@@ -9,7 +9,7 @@ class ResumeResponse(BaseModel):
     id: int
 
     user_id: int
-
+    
     file_name: Optional[str]
 
     file_path: Optional[str]
@@ -29,6 +29,8 @@ class ResumeResponse(BaseModel):
     created_at: datetime
 
     updated_at: datetime
+    vault: str
+    labels: list[str]
 
     class Config:
 

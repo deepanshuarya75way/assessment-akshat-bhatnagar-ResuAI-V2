@@ -40,9 +40,10 @@ class User(Base):
         onupdate=func.now(),
     )
 
-    resume = relationship(
+# app/models/user.py
+
+    resumes = relationship(
         "Resume",
         back_populates="user",
-        uselist=False,
         cascade="all, delete-orphan",
     )

@@ -28,9 +28,9 @@ class Resume(Base):
 
     user_id = Column(
         Integer,
-        ForeignKey("users.id"),
-        unique=True,
+        ForeignKey("users.id", ondelete="CASCADE"),
         nullable=False,
+        index=True,
     )
 
     file_name = Column(
@@ -97,6 +97,8 @@ class Resume(Base):
         onupdate=func.now(),
         nullable=False,
     )
+    vault = Column(String, nullable=False, default="My Resumes", index=True)
+    labels = Column(JSONB, nullable=False, default=list)
 
     # ----------------------------
     # Relationship
@@ -104,10 +106,9 @@ class Resume(Base):
 
     user = relationship(
         "User",
-        back_populates="resume",
+        back_populates="resumes",
     )
-    ats_matches = relationship(
-    "ATSMatch",
-    back_populates="resume",
-    cascade="all, delete-orphan",
-)
+    ats_matches = relationship("ATSMatch", back_populates="resume")
+
+
+

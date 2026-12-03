@@ -1,0 +1,31 @@
+Remove the one-resume-per-user constraint and add vault labels/tags.
+//Changes in this stage: The resume data model was updated conceptually to support multiple resumes per user
+ by removing the unique constraint on user_id. Each resume can now be organized using a vault field and a labels list, while existing resume
+  content and ATS-related fields remain attached to that individual resume. The repository was extended with operations to retrieve
+   all resumes for a user, retrieve a resume by its ID, create a resume, update its file/text/organization
+    metadata, and delete it. Existing single-resume lookup behavior can remain temporarily as a compatibility helper, but resume-specific operations should use resume_id
+     to avoid modifying the wrong resume.
+
+
+Add resume-specific matching while keeping the existing user-based method as a compatibility wrapper.
+
+
+
+
+Implement and test deterministic keyword matching.
+
+
+
+Add embeddings and semantic evidence.
+
+
+
+Have Groq explain the calculated results.
+
+
+
+Return all resume results for the comparison matrix and mark one recommendation.
+
+
+
+Add preferred/pinned resume selection per user-job.

@@ -1,3 +1,5 @@
+
+# resume_parser_service
 import logging
 import time
 
@@ -18,47 +20,43 @@ class ResumeParserService:
     def parse_resume(
         db: Session,
         user_id: int,
+        resume_id: int,
         force: bool = False,
     ):
+        logger.info(
+            f"Starting resume parsing for user {user_id}, resume {resume_id}"
+        )
 
-        logger.info(f"Starting resume parsing for user {user_id}")
-
-        # Fetch Resume
-        resume = ResumeRepository.get_by_user_id(
+        # Fetch only the resume owned by this user.
+        resume = ResumeRepository.get_by_id(
             db,
+            resume_id,
             user_id,
         )
 
         if resume is None:
-            logger.warning(f"No resume found for user {user_id}")
-
+            logger.warning(
+                f"Resume {resume_id} not found for user {user_id}"
+            )
             raise HTTPException(
                 status_code=404,
-                detail="Resume not found."
+                detail="Resume not found.",
             )
 
-        # Validate extracted text
         if (
             not resume.resume_text
             or len(resume.resume_text.strip()) < 100
         ):
-
             logger.warning(
-                f"Resume text missing or too short for user {user_id}"
+                f"Resume text missing or too short for resume {resume_id}"
             )
-
             raise HTTPException(
                 status_code=400,
-                detail="Resume text has not been extracted or is invalid."
+                detail="Resume text has not been extracted or is invalid.",
             )
 
-        # Skip parsing if already parsed
         if resume.parsed_resume and not force:
-
-            logger.info(
-                f"Resume already parsed for user {user_id}"
-            )
-
+            logger.info(f"Resume {resume_id} already parsed")
             return {
                 "message": "Resume already parsed.",
                 "parser_version": resume.parser_version,
@@ -68,35 +66,30 @@ class ResumeParserService:
         start_time = time.time()
 
         try:
-
             parsed_resume = ServiceContainer.groq().parse_resume(
                 resume.resume_text
             )
-
-        except Exception as e:
-
-            logger.exception(e)
-
+        except Exception:
+            logger.exception(
+                f"Failed to parse resume {resume_id}"
+            )
             raise HTTPException(
                 status_code=500,
-                detail="Failed to parse resume."
+                detail="Failed to parse resume.",
             )
 
         elapsed = round(time.time() - start_time, 2)
 
-        logger.info(
-            f"Resume parsed in {elapsed} seconds"
-        )
-
         ResumeRepository.save_parsed_resume(
             db=db,
             resume_id=resume.id,
+            user_id=user_id,
             parsed_resume=parsed_resume,
-            parser_version=self.PARSER_VERSION if False else ResumeParserService.PARSER_VERSION,
+            parser_version=ResumeParserService.PARSER_VERSION,
         )
 
         logger.info(
-            f"Resume parsing completed for user {user_id}"
+            f"Resume {resume_id} parsed in {elapsed} seconds"
         )
 
         return {

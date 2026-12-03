@@ -401,6 +401,28 @@
             <label class="form-label" for="upload-user-id">User ID</label>
             <input id="upload-user-id" class="form-input" type="number" placeholder="e.g. 1" min="1" />
           </div>
+          <div class="form-group">
+  <label class="form-label" for="upload-vault">Vault</label>
+  <input
+    id="upload-vault"
+    class="form-input"
+    type="text"
+    value="My Resumes"
+    maxlength="100"
+    placeholder="e.g. SDE Applications"
+  />
+</div>
+
+<div class="form-group">
+  <label class="form-label" for="upload-labels">Tags</label>
+  <input
+    id="upload-labels"
+    class="form-input"
+    type="text"
+    placeholder="SDE, Internship, Backend (comma separated)"
+  />
+  <p class="card-subtitle">Separate tags with commas.</p>
+</div>
           <button class="btn-primary full-width" onclick="uploadResume()" id="upload-btn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
               <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
@@ -412,55 +434,86 @@
 
         <!-- Resumes List -->
         <div class="card resumes-list-card">
-          <div class="card-header">
-            <h3 class="card-title">All Resumes</h3>
-            <button class="btn-ghost small" onclick="loadResumes()">Refresh</button>
-          </div>
-          <div id="resumes-list">
-            <div class="skeleton-list">
-              <div class="skeleton-item"></div>
-              <div class="skeleton-item"></div>
-              <div class="skeleton-item"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <div class="card-header">
+    <div>
+      <h3 class="card-title">Resume Library</h3>
+      <p class="card-subtitle" id="resume-count">Your uploaded resumes</p>
+    </div>
+    <button class="btn-ghost small" onclick="loadResumes()">Refresh</button>
+  </div>
 
-    <!-- ================ USERS TAB ================ -->
-    <section class="tab-content" id="tab-users">
-      <div class="page-header">
-        <div>
-          <h1 class="page-title">Users</h1>
-          <p class="page-subtitle">Manage students and their profiles</p>
-        </div>
-        <button class="btn-primary" onclick="openUserModal()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
-            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-          </svg>
-          Add User
+  <div class="resume-library-layout">
+    <aside class="vault-sidebar">
+      <div class="vault-sidebar-header">
+        <span class="form-label">YOUR VAULTS</span>
+        <button class="btn-ghost small" onclick="createVault()">+ New</button>
+      </div>
+      <div id="vault-list"></div>
+    </aside>
+
+    <div class="resume-library-main">
+      <div class="resume-toolbar">
+        <input
+          id="resume-search"
+          class="filter-input"
+          type="text"
+          placeholder="Search resumes or tags..."
+          oninput="filterResumes()"
+        />
+        <button class="btn-ghost small" onclick="renameSelectedVault()">
+          Rename vault
         </button>
       </div>
-
-      <div class="card" style="overflow:hidden">
-        <table class="data-table" id="users-table">
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Branch</th>
-              <th>Batch</th>
-              <th>CGPA</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="users-tbody">
-            <tr><td colspan="7" class="table-loading">Loading users…</td></tr>
-          </tbody>
-        </table>
+      <div id="resumes-list">
+        <div class="skeleton-list">
+          <div class="skeleton-item"></div>
+          <div class="skeleton-item"></div>
+        </div>
       </div>
-    </section>
+    </div>
+  </div>
+</div>
+
+    <!-- ================ USERS TAB ================ -->
+    
+<!-- USERS TAB -->
+<section class="tab-content" id="tab-users">
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Users</h1>
+      <p class="page-subtitle">Manage students and their profiles</p>
+    </div>
+
+    <button class="btn-primary" onclick="openUserModal()">
+      + Add User
+    </button>
+  </div>
+
+  <div class="card" style="overflow:hidden">
+    <table class="data-table" id="users-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Branch</th>
+          <th>Batch</th>
+          <th>CGPA</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody id="users-tbody">
+        <tr>
+          <td colspan="7" class="table-loading">
+            Loading users...
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 
     <!-- ================ LOGS TAB ================ -->
     <section class="tab-content" id="tab-logs">

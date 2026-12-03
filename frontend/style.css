@@ -1284,3 +1284,158 @@ body {
   .stats-grid { grid-template-columns: 1fr; }
   .jobs-grid { grid-template-columns: 1fr; }
 }
+/* =====================================================
+   RESUME VAULTS AND TAGS
+===================================================== */
+
+.resume-library-layout {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.vault-sidebar {
+  border-right: 1px solid var(--border);
+  padding-right: 14px;
+  min-width: 0;
+}
+
+.vault-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.vault-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.vault-item:hover {
+  background: rgba(37, 99, 235, 0.07);
+  color: var(--blue-300);
+}
+
+.vault-item.active {
+  background: rgba(37, 99, 235, 0.13);
+  border-color: var(--border-strong);
+  color: var(--blue-300);
+}
+
+.vault-item-icon {
+  font-size: 15px;
+}
+
+.vault-item-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vault-count {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.resume-library-main {
+  min-width: 0;
+}
+
+.resume-toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.resume-toolbar .filter-input {
+  min-width: 0;
+}
+
+.resume-library-item {
+  align-items: flex-start;
+}
+
+.resume-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.resume-tag {
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: rgba(6, 182, 212, 0.09);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  color: var(--cyan-300);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.resume-no-tags {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.resume-item-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.resume-vault-select {
+  max-width: 170px;
+  min-width: 120px;
+  padding: 6px 9px;
+  font-size: 12px;
+}
+
+.resume-empty {
+  padding: 28px 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .resume-library-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .vault-sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 0 0 12px;
+  }
+
+  #vault-list {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+  }
+
+  .vault-item {
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .resume-toolbar {
+    flex-direction: column;
+  }
+}

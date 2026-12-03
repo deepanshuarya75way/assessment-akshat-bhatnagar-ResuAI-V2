@@ -8,7 +8,8 @@ from langchain_core.exceptions import OutputParserException
 from app.prompts.resume_parser_prompt import (
     RESUME_PARSER_SYSTEM_PROMPT,
 )
-
+from app.schemas.resume_suggestions import ResumeSuggestions
+from app.prompts.resume_suggestions_prompt import RESUME_SUGGESTIONS_PROMPT
 from app.schemas.parsed_resume import ParsedResume
 from dotenv import load_dotenv
 from langchain_core.output_parsers import PydanticOutputParser
@@ -259,4 +260,21 @@ Email Body:
         response = self.llm.invoke(prompt)
 
         return ats_match_parser.parse(response.content)
+        
+    def suggest_resume_improvements(
+    self,
+    parsed_resume: dict,
+) -> ResumeSuggestions:
+        parser = PydanticOutputParser(
+            pydantic_object=ResumeSuggestions
+        )
+
+        prompt = RESUME_SUGGESTIONS_PROMPT.format(
+            resume=json.dumps(parsed_resume, ensure_ascii=False),
+            format_instructions=parser.get_format_instructions(),
+        )
+
+        response = self.llm.invoke(prompt)
+
+        return parser.parse(response.content)
 groq_service = GroqService()
