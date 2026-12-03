@@ -1562,7 +1562,7 @@ function closeJobModal() {
 async function runAtsMatch() {
   const userId = document.getElementById('ats-user-id')?.value?.trim();
   const jobId  = document.getElementById('ats-job-id')?.value?.trim();
-
+  const resumeId = document.getElementById("ats-resume-id").value.trim();
   if (!userId || !jobId) { showToast('Please enter both User ID and Job ID', 'error'); return; }
 
   const btn = document.getElementById('ats-match-btn');

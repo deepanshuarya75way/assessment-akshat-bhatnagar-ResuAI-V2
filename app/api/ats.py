@@ -24,21 +24,16 @@ def match_resume_with_job(
     resume_id: int,
     db: Session = Depends(get_db)
 ):
-    return ATSMatchingService.match_resume_with_job(
-        db, user_id, job_id, resume_id
-    )
+    try:
+        return ATSMatchingService.match_resume_with_job(
+            db, user_id, job_id, resume_id
+        )
 
     except ValueError as e:
-        raise HTTPException(
-            status_code=404,
-            detail=str(e),
-        )
+        raise HTTPException(status_code=400, detail=str(e))
 
     except Exception as e:
-        raise HTTPException(
-            status_code=500,
-            detail=str(e),
-        )
+        raise HTTPException(status_code=500, detail=str(e))
 
 
 @router.get(

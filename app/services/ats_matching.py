@@ -59,7 +59,7 @@ def _get_requirements(skills_required, job_description) -> list[str]:
 
 
 class ATSMatchingService:
-
+    
     @staticmethod
     def match_resume_with_job(
         db: Session,
@@ -67,17 +67,27 @@ class ATSMatchingService:
         resume_id: int,
         job_id: int,
     ):
+        print('************************************************************************************')
+        print("------------",user_id,job_id,resume_id)
+        print(db.bind.url)
         resume = ResumeRepository.get_by_id(
             db,
             resume_id,
             user_id,
         )
-
+        print(resume)
+        print('*************************************************************************************')
         if resume is None:
             raise ValueError("Resume not found.")
 
         if resume.parsed_resume is None:
             raise ValueError("Resume has not been parsed.")
+        print("Resume found:", resume is not None)
+        print("Parsed resume:", resume.parsed_resume is not None)
+        print("Resume text length:", len(resume.resume_text or ""))
+
+        job = JobRepository.get_by_id(db, job_id)
+        print("Job found:", job is not None)
 
         job = JobRepository.get_by_id(
             db=db,

@@ -194,11 +194,30 @@ async def upload_resume(
     if resume is None:
         raise HTTPException(status_code=404, detail="Resume not found.")
 
+
     parse_result = ResumeParserService.parse_resume(
+    db=db,
+    resume_id=resume.id,
+    user_id=user_id,
+    force=True,
+)
+
+    # Reload resume to verify parsed data was persisted.
+    db.refresh(resume)
+
+    if resume.parsed_resume is None:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "message": "Resume parsing failed. Parsed data was not saved.",
+                "parse_result": str(parse_result),
+                "resume_id": resume.id,
+            },
+        )
+
+    ATSMatchingService.recompute_for_user(
         db=db,
-        resume_id=resume.id,
         user_id=user_id,
-        force=True,
     )
 
     ATSMatchingService.recompute_for_user(
